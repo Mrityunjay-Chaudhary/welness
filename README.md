@@ -242,7 +242,7 @@ Contributions, issues, and feature requests are welcome!
 
 <div align="center">
 
-Made with 💚 by [Pranav Kale](https://github.com/Pranavkale11)
+Made with 💚 by [My team :- Mrityunjay, Pranav, Ajinkya](github.com/Mrityunjay-Chaudhary)
 
 ⭐ Star this repo if you like it!
 
