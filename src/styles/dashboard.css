@@ -1,0 +1,303 @@
+/* src/styles/dashboard.css
+   Collapsible left sidebar (collapsed icons -> expands on hover/focus)
+   Main content centered, top-right logout, accessible.
+*/
+
+/* ---------------- Variables ---------------- */
+:root {
+  --dash-bg: #f7fbff;
+  --dash-surface: #ffffff;
+  --dash-text: #0b1220;
+  --dash-muted: #667085;
+  --dash-accent: #375aeb;
+  --dash-accent-2: #6c8dff;
+  --dash-radius: 12px;
+  --dash-shadow: 0 18px 50px rgba(2,6,23,0.06);
+  --sidebar-collapsed: 72px;
+  --sidebar-expanded: 240px;
+  --transition: 300ms cubic-bezier(.25,.8,.25,1);
+}
+
+/* ---------------- Root layout ---------------- */
+.dashboard-root {
+  min-height: 100vh;
+  background: var(--dash-bg);
+  color: var(--dash-text);
+  position: relative;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Background image shown after login (uses public/background.webp) */
+.dashboard-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/background.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(0.6px) saturate(0.95);
+}
+.dashboard-root::after {
+  /* overlay to ensure readable content */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.08));
+  pointer-events: none;
+  z-index: 1;
+}
+.dashboard-root > * { position: relative; z-index: 2; }
+
+/* Top-right logout (deprecated with new header, but kept for safety) */
+.dashboard-topbar {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 1200;
+}
+.logout-btn {
+  background: linear-gradient(90deg, var(--dash-accent), var(--dash-accent-2));
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(55,90,235,0.12);
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+.logout-btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.98;
+}
+
+/* billing button (header) */
+.billing-btn {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(16,185,129,0.12);
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+.billing-btn:hover { transform: translateY(-3px); opacity: 0.98; }
+
+.lang-select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(11,18,32,0.06);
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------------- Body (sidebar + main) ---------------- */
+.dashboard-body {
+  flex: 1;
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  margin-top: 10px; /* gap below header */
+}
+
+/* ---------------- Sidebar ---------------- */
+.dashboard-sidebar {
+  width: var(--sidebar-collapsed);
+  min-width: var(--sidebar-collapsed);
+  max-width: var(--sidebar-expanded);
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,252,255,0.98));
+  border-radius: 14px;
+  border: 1px solid rgba(11,18,32,0.04);
+  box-shadow: var(--dash-shadow);
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all var(--transition);
+  overflow: visible;
+  position: relative;
+}
+
+/* Expand on hover or focus */
+.dashboard-sidebar:hover,
+.dashboard-sidebar:focus-within {
+  width: var(--sidebar-expanded);
+  min-width: var(--sidebar-expanded);
+  transform: translateY(-2px);
+  box-shadow: 0 26px 80px rgba(2,6,23,0.09);
+}
+
+/* Navigation */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sidebar-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  color: var(--dash-text);
+  cursor: pointer;
+  border-radius: 10px;
+  text-align: left;
+  font-weight: 700;
+  transition: all var(--transition);
+  overflow: hidden;
+}
+
+.tab-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11,18,32,0.04);
+  color: var(--dash-text);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.fallback-icon {
+  width: 36px;
+  height: 36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius: 8px;
+  background: rgba(11,18,32,0.06);
+  color: var(--dash-text);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* labels hidden collapsed */
+.tab-label {
+  display:flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: translateX(-8px);
+  opacity: 0;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.tab-title { font-size: 15px; }
+.tab-meta { font-size: 12px; color: var(--dash-muted); font-weight: 600; }
+
+/* reveal on expand */
+.dashboard-sidebar:hover .tab-label,
+.dashboard-sidebar:focus-within .tab-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* hover/active */
+.sidebar-tab:hover { background: rgba(55,90,235,0.06); transform: translateX(2px); }
+.sidebar-tab.active {
+  background: linear-gradient(90deg, var(--dash-accent), var(--dash-accent-2));
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(55,90,235,0.12);
+}
+.sidebar-tab.active .tab-icon {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+
+/* ---------------- Main content ---------------- */
+.dashboard-main {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  min-height: calc(100vh - 120px);
+  box-sizing: border-box;
+}
+.dashboard-main-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--dash-surface);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.04);
+  min-height: 60vh;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 920px) {
+  .dashboard-body { flex-direction: column; gap: 12px; }
+  .dashboard-sidebar {
+    width: 100%;
+    min-width: 100%;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px;
+    overflow-x: auto;
+    border-radius: 12px;
+  }
+  .dashboard-sidebar:hover, .dashboard-sidebar:focus-within {
+    width: 100%;
+  }
+  .tab-label { display: none !important; }
+  .dashboard-main-inner { margin: 12px; padding: 16px; }
+}
+
+/* hide heavy background on small screens for performance/readability */
+@media (max-width: 720px) {
+  .dashboard-root::before, .dashboard-root::after { display: none; }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-sidebar, .sidebar-tab, .dashboard-main-inner, .logout-btn, .tab-label {
+    transition: none !important;
+  }
+}
+
+/* ---------------- Global top header ---------------- */
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  height: 64px; /* 🔹 fixed header height */
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo {
+  height: 180px;  /* 🔹 keep logo inside header */
+  width: auto;
+  display: block;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}

@@ -1,0 +1,560 @@
+/* ---------- SITE & HOMEPAGE STYLES ---------- */
+/* Fonts & palette */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root {
+  --brand-1: #19203a;
+  --brand-2: #343d5e;
+  --accent: #d64f3d;
+  --text: #ffff50;
+  --muted: #0c1b45;
+  --bg: #7dc7ff;
+  --surface: #e7e7e7;
+  --radius: 12px;
+  --shadow-lg: 0 20px 50px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 12px 30px rgba(17, 24, 39, 0.05);
+  --container-w: 1200px;
+  --gap: 28px;
+  --header-h: 64px; /* fixed header height */
+  --transition: 320ms cubic-bezier(.2, .9, .2, 1);
+  --glass: rgba(105, 111, 114, 0.85);
+}
+
+/* base reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* container */
+.container {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Header ---------- */
+.wn-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: 1400;
+  background: transparent; /* transparent on top of hero */
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Solid background once scrolled */
+.scrolled .wn-header {
+  background: var(--glass);
+  border-bottom: 1px solid rgba(16, 24, 40, 0.06);
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.08);
+}
+
+.wn-header-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.wn-brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.wn-logo-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  box-shadow: 0 10px 24px rgba(55, 90, 235, 0.12);
+  flex-shrink: 0;
+}
+
+/* NAV active style */
+.wn-nav a.active,
+.wn-nav-item.active,
+.wn-nav-link.active {
+  color: var(--accent);
+  box-shadow: 0 6px 18px rgba(239, 107, 86, 0.08);
+  transform: translateY(-3px);
+}
+
+/* ---------- HERO FULLSCREEN ---------- */
+.hp-hero-full {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* removed margin-top so header overlays hero */
+  overflow: hidden;
+}
+
+.hp-hero-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  padding: 0 20px;
+}
+
+.hp-hero-full .hp-title {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800;
+  margin-bottom: 18px;
+  line-height: 1.05;
+  color: #55b5fe;
+}
+
+.hp-hero-full .hp-sub {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 22px;
+}
+
+.hp-hero-full .hp-ctas {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.hp-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 800ms ease, transform 1600ms ease;
+}
+
+.hp-hero-bg.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hp-hero-full::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 27, 69, 0.55) 0%,
+    rgba(12, 27, 69, 0.55) 60%,
+    rgba(12, 27, 69, 0.2) 100%
+  );
+  z-index: 1;
+}
+
+/* ---------- SERVICES STRIP ---------- */
+.services-strip {
+  padding: 18px 0 40px;
+}
+
+.services-inner {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.service-card {
+  flex: 1;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(9, 22, 48, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 140px;
+}
+
+.service-icon {
+  font-size: 28px;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(55, 90, 235, 0.08), rgba(111, 153, 255, 0.04));
+}
+
+.link-small {
+  color: var(--brand-1);
+  font-weight: 700;
+}
+
+/* ---------- FEATURE PANELS ---------- */
+.feature-panel {
+  padding: 64px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  background: transparent;
+}
+
+.feature-panel-inner {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 40px;
+  align-items: start;
+}
+
+.feature-panel-inner.reverse {
+  grid-template-columns: 440px 1fr;
+}
+
+.fp-left {
+  padding-top: 6px;
+}
+
+.fp-kicker {
+  display: inline-block;
+  color: #0c1b45;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.fp-title {
+  margin: 6px 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.fp-desc {
+  margin: 0 0 10px;
+  color: #ffffff;
+  max-width: 56ch;
+}
+
+.fp-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.fp-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fp-card {
+  width: 100%;
+  height: 320px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #6e8295, #0a2244);
+  border: 1px solid rgba(11, 18, 32, 0.03);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  padding: 2px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ---------- ABOUT (ENHANCED WITH CARDS LIKE SERVICES) ---------- */
+.hp-about {
+  padding: 56px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.about-media .about-card {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(11, 18, 32, 0.03);
+}
+
+.about-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-body {
+  padding: 6px 0;
+}
+
+/* Give "values" the same look as service cards */
+.values {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.value {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(9, 22, 48, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.value strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brand-1);
+}
+
+.value p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.value:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
+}
+
+/* Mobile responsive for about cards */
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .values {
+    gap: 12px;
+  }
+
+  .value {
+    padding: 14px;
+  }
+}
+
+/* ---------- CONTACT ---------- */
+.hp-contact {
+  padding: 56px 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.contact-panel {
+  background: var(--surface);
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 18, 32, 0.03);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(11, 18, 32, 0.06);
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Replace the old .contact-map .map-placeholder block with these */
+.contact-map {
+  position: relative;
+  width: 100%;
+  height: 420px;        /* <- set the map’s visible height */
+  min-height: 300px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #eef6ff, #fff);
+  border: 1px solid rgba(11, 18, 32, 0.03);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;     /* clip iframe corners */
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;         /* fill the container’s height */
+  display: block;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* keep if you still show placeholder text somewhere */
+.map-text {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ---------- Reveal animations ---------- */
+main[id],
+section[id] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms ease, transform 520ms cubic-bezier(.2, .9, .3, 1);
+  will-change: opacity, transform;
+}
+
+main.in-view,
+section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Hover UI transitions ---------- */
+.btn,
+.service-card,
+.fp-card,
+.about-card,
+.contact-panel {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.service-card:hover,
+.fp-card:hover,
+.about-card:hover,
+.contact-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 54px rgba(17, 24, 39, 0.08);
+}
+
+/* helpers */
+.kicker {
+  color: var(--brand-1);
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .feature-panel-inner,
+  .feature-panel-inner.reverse {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .fp-card {
+    height: 240px;
+  }
+
+  .services-inner {
+    flex-direction: column;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wn-nav {
+    display: none;
+  }
+
+  .wn-hamburger {
+    display: flex;
+  }
+
+  .wn-actions .wn-action.ghost {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hp-hero-full .hp-title {
+    font-size: 28px;
+  }
+
+  .hp-hero-full .hp-sub {
+    font-size: 15px;
+  }
+
+  .fp-card {
+    height: 180px;
+  }
+}
+
+/* accessible focus-visible */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+  border-radius: 6px;
+}

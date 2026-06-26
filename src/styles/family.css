@@ -1,0 +1,110 @@
+/* src/styles/family.css
+   Family Members page — styled to match dashboard look
+*/
+
+:root {
+  --fam-surface: #ffffff;
+  --fam-muted: #667085;
+  --fam-accent: #4f6bff;
+  --fam-radius: 14px;
+  --fam-shadow: 0 12px 30px rgba(8,15,30,0.06);
+  --fam-elev: 0 24px 60px rgba(8,15,30,0.10);
+  --fam-transition: 240ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* container */
+.family-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.family-container h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0b1220;
+}
+
+/* form */
+.family-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: linear-gradient(180deg, var(--fam-surface), #fbfdff);
+  border-radius: var(--fam-radius);
+  padding: 16px;
+  border: 1px solid rgba(11,18,32,0.04);
+  box-shadow: var(--fam-shadow);
+}
+
+.family-form input {
+  flex: 1 1 140px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(11,18,32,0.08);
+  font-size: 14px;
+}
+
+.family-form button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--fam-accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--fam-transition), box-shadow var(--fam-transition);
+}
+.family-form button:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--fam-elev);
+}
+
+/* list */
+.family-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.family-item {
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid rgba(11,18,32,0.04);
+  box-shadow: var(--fam-shadow);
+  transition: transform var(--fam-transition), box-shadow var(--fam-transition);
+}
+
+.family-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--fam-elev);
+}
+
+.family-item p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0b1220;
+}
+.family-item p strong {
+  color: var(--fam-accent);
+}
+
+/* responsive */
+@media (max-width: 640px) {
+  .family-form {
+    flex-direction: column;
+  }
+  .family-form input,
+  .family-form button {
+    width: 100%;
+  }
+}

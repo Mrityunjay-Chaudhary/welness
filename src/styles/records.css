@@ -1,0 +1,163 @@
+/* src/styles/records.css */
+:root {
+  --rec-muted: #667085;
+  --rec-surface: #ffffff;
+  --rec-accent: #4f6bff;
+  --rec-accent-2: #6c8dff;
+  --rec-radius: 14px;
+  --rec-shadow: 0 12px 30px rgba(8, 15, 30, 0.08);
+  --rec-transition: 220ms cubic-bezier(.2, .9, .2, 1);
+}
+
+.records-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+}
+
+/* Card */
+.record-card {
+  background: var(--rec-surface);
+  border-radius: var(--rec-radius);
+  padding: 18px;
+  border: 1px solid rgba(11, 18, 32, 0.06);
+  box-shadow: var(--rec-shadow);
+  transition: transform var(--rec-transition), box-shadow var(--rec-transition);
+}
+.record-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 80px rgba(8, 15, 30, 0.12);
+}
+
+/* Upload / form */
+.record-upload {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.record-upload input,
+.record-upload select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(11, 18, 32, 0.08);
+  font-size: 14px;
+  flex: 1;
+}
+.record-upload input[type="file"] {
+  flex: unset;
+}
+.record-upload .hint {
+  color: var(--rec-muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.patient-select {
+  min-width: 160px;
+}
+
+/* List */
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #f8faff);
+  border: 1px solid rgba(11, 18, 32, 0.04);
+  transition: transform var(--rec-transition), box-shadow var(--rec-transition);
+}
+.record-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(8, 15, 30, 0.08);
+}
+.record-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.file-meta {
+  color: var(--rec-muted);
+  font-size: 13px;
+}
+
+/* Actions */
+.record-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.record-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(11, 18, 32, 0.08);
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform var(--rec-transition), box-shadow var(--rec-transition), background var(--rec-transition);
+}
+.record-btn.primary {
+  background: var(--rec-accent);
+  color: #fff;
+  border: none;
+}
+.record-btn.primary:hover {
+  background: var(--rec-accent-2);
+}
+.record-btn.danger {
+  background: #ff5a5a;
+  color: #fff;
+  border: none;
+}
+.record-btn.danger:hover {
+  background: #ff3b3b;
+}
+.record-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(8, 15, 30, 0.06);
+}
+
+/* Badge */
+.record-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(11, 18, 32, 0.06);
+  font-size: 12px;
+  color: var(--rec-muted);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .record-upload {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .record-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .record-card,
+  .record-item,
+  .record-btn {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+

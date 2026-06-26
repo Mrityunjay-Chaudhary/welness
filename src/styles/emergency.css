@@ -1,0 +1,164 @@
+:root{
+  --emg-surface: #ffffff;
+  --emg-muted: #667085;
+  --emg-radius: 14px;
+  --emg-shadow: 0 12px 30px rgba(8,15,30,0.06);
+  --emg-transition: 220ms cubic-bezier(.2,.9,.2,1);
+  --emg-available: #22c55e;
+  --emg-unavailable: #ef4444;
+  --emg-primary: #3f66ff;
+  --emg-glow: rgba(63,102,255,0.14);
+  --emg-surface-alt: linear-gradient(180deg, #fbfdff 0%, #ffffff 100%);
+  --emg-muted-2: #8b95a8;
+}
+
+/* main panel */
+.emergency-panel {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  width:100%;
+  box-sizing:border-box;
+}
+
+/* decorative background for the emergency panel */
+.emergency-panel {
+  position:relative;
+  overflow:visible;
+}
+.emergency-panel::before {
+  content: "";
+  position:absolute;
+  inset:0;
+  background-image: url("/src/assets/Wellnest.svg");
+  background-repeat: no-repeat;
+  background-position: right 10% top 10%;
+  background-size: 420px auto;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+.emergency-panel > * { position: relative; z-index: 1; }
+
+.emergency-card {
+  background: var(--emg-surface);
+  border-radius: var(--emg-radius);
+  padding: 18px;
+  border: 1px solid rgba(11,18,32,0.04);
+  box-shadow: var(--emg-shadow);
+  transition: transform var(--emg-transition), box-shadow var(--emg-transition);
+}
+.emergency-card:hover { transform: translateY(-6px); box-shadow: 0 24px 80px rgba(8,15,30,0.08); }
+
+/* header inside card */
+.emergency-card .panel-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:8px;
+}
+.emergency-card .panel-title { font-size:18px; font-weight:800; color:#0b1720; }
+.emergency-card .panel-sub { font-size:13px; color:var(--emg-muted-2); }
+
+/* list */
+.emergency-list { display:flex; flex-direction:column; gap:12px; }
+.emer-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px;
+  border-radius:12px;
+  background: var(--emg-surface-alt);
+  border: 1px solid rgba(11,18,32,0.05);
+  transition: transform var(--emg-transition), box-shadow var(--emg-transition);
+}
+.emer-item:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(8,15,30,0.06); }
+
+.emer-left { display:flex; flex-direction:column; gap:4px; }
+.emer-name { font-weight:800; font-size:15px; color:#071127; }
+.emer-meta { font-size:13px; color: var(--emg-muted); display:flex; gap:8px; align-items:center; }
+
+/* optional avatar */
+.emer-avatar { width:44px; height:44px; border-radius:10px; object-fit:cover; margin-right:8px; flex-shrink:0; }
+
+/* layout when avatar present */
+.emer-left-row { display:flex; align-items:center; gap:10px; }
+
+/* fallback classes for status; keep original textual selectors as progressive enhancement */
+.emer-meta.status-available { color: var(--emg-available); font-weight:700; }
+.emer-meta.status-unavailable { color: var(--emg-unavailable); font-weight:700; }
+
+/* beds count badges inside meta */
+.emer-meta .status-available {
+  background: rgba(34,197,94,0.06);
+  color: var(--emg-available);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight:700;
+}
+.emer-meta .status-unavailable {
+  background: rgba(239,68,68,0.05);
+  color: var(--emg-unavailable);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight:700;
+}
+
+/* actions */
+.emer-actions { display:flex; gap:10px; align-items:center; }
+.emer-btn {
+  padding:8px 14px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background: var(--emg-primary);
+  color:#fff;
+  cursor:pointer;
+  font-weight:700;
+  transition: transform var(--emg-transition), box-shadow var(--emg-transition), background var(--emg-transition);
+}
+.emer-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(8,15,30,0.12);
+  background:#2d4ed8;
+}
+
+/* secondary action */
+.emer-btn.ghost {
+  background: transparent; color: #263243; border:1px solid rgba(11,18,32,0.06); font-weight:700;
+}
+
+/* small icon inside button */
+.emer-btn .icon { margin-right:8px; display:inline-flex; vertical-align:middle; }
+
+/* subtle glow for available items */
+.emer-item.status-available { box-shadow: 0 8px 30px rgba(34,197,94,0.06); border-color: rgba(34,197,94,0.12); }
+
+/* compact responsive tweaks (do NOT change .emer-btn responsive behavior) */
+
+/* responsive */
+@media (max-width: 720px) {
+  .emer-item { flex-direction:column; align-items:flex-start; gap:8px; }
+  .emer-left-row { width:100%; }
+  .emer-actions { width:100%; justify-content:space-between; }
+  /* hide decorative background on small screens */
+  .emergency-panel::before { display:none; }
+}
+
+/* price badge */
+.price-tag {
+  background: rgba(63,102,255,0.08);
+  color: var(--emg-primary);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .emergency-card, .emer-item, .emer-btn {
+    transition: none !important; transform: none !important; box-shadow: none !important;
+  }
+}
